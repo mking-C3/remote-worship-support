@@ -1,0 +1,39 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Props {
+  items: FaqItem[];
+}
+const { items } = Astro.props;
+---
+
+<div class="divide-y divide-[var(--color-rule)] rounded-md border border-[var(--color-rule)] bg-[var(--color-card)]">
+  {items.map((item, i) => (
+    <details class="group" name="faq" open={i === 0}>
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-2)] focus-visible:bg-[var(--color-surface-2)]"
+      >
+        <span class="font-display text-base font-medium">{item.q}</span>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true"
+          class="shrink-0 text-[var(--color-ink-muted)] transition-transform group-open:rotate-180"
+        >
+          <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </summary>
+      <div class="px-5 pb-5 text-[15px] leading-relaxed text-[var(--color-ink-mid)]">
+        {item.a}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  details > summary::-webkit-details-marker { display: none; }
+</style>

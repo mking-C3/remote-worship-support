@@ -1,0 +1,254 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import FaqAccordion from "../components/FaqAccordion.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const title = "How it works";
+const description =
+  "Inside the remote node hardware, what a coaching session looks like, what we can and cannot do remotely, console compatibility, and security.";
+
+const kit = [
+  { item: "Remote support node", why: "The brains. Connects to your network and gives us remote access to your audio system." },
+  { item: "Small audio interface", why: "Clean two way audio between us and your console." },
+  { item: "Measurement microphone", why: "So we can hear your actual room, not just your console feed." },
+  { item: "Small USB PTZ camera", why: "So we can see your stage and console area while we coach." },
+  { item: "Cables and mounting hardware", why: "Everything to install cleanly. No mystery trips to the hardware store." },
+  { item: "Remote installation, system tune, mix templates, virtual soundcheck setup", why: "Included. Plus your first month of service." },
+];
+
+const canDo = [
+  "Adjust every parameter on your console (faders, EQ, dynamics, routing, monitor mixes, scenes)",
+  "Hear your room through the measurement microphone",
+  "See your stage and console through the camera",
+  "Coach your volunteer in real time over a headset or speaker",
+  "Save and recall scenes for Sunday morning",
+];
+
+const cannotDo = [
+  "Physically reseat a cable or move a microphone (your volunteer does that, with our guidance)",
+  "Stop a feedback event faster than your volunteer pulling the fader (we coach them to anticipate it instead)",
+  "Replace damaged hardware (we will help you diagnose it, but the church owns the gear)",
+];
+
+const consoles = [
+  "Behringer X32 and Midas M32 family",
+  "Allen & Heath SQ, Avantis, dLive",
+  "Yamaha CL, QL, TF series",
+  "PreSonus StudioLive",
+  "DiGiCo S and Quantum families",
+  "Soundcraft Vi and Si",
+];
+
+const faqs = [
+  {
+    q: "Will this replace our volunteer?",
+    a: "No. This is the question we get more than any other, so we want to be clear. Your volunteer keeps running the console. We work alongside them, coaching gain structure, EQ, monitor mixes, and scene management during rehearsal. By Sunday morning the volunteer knows the mix, the scene is saved, and they run the service. The whole point of this service is to grow your volunteer, not to replace them.",
+  },
+  {
+    q: "What if our internet goes down?",
+    a: "We coach your volunteer through any service we cannot reach, and we save scenes ahead of time so Sunday is not dependent on us being connected live. Track C includes a managed cellular backup option for churches whose internet is unreliable.",
+  },
+  {
+    q: "What if our console is old or analog?",
+    a: "Live remote control of the console may not be possible. We can still coach your volunteer through rehearsal using audio and video, and we can help them learn the board. Ask us during the discovery call.",
+  },
+  {
+    q: "How loud is the camera and microphone?",
+    a: "Both are silent and unobtrusive. The camera is the size of a paperback. The measurement mic sits on a small stand near the front of house.",
+  },
+  {
+    q: "Can we cancel?",
+    a: "Subscriptions are 12 month terms. Complete the term and you can cancel any time after that. Track B pay as you go has no commitment, so there is nothing to cancel. Either way, the hardware is yours regardless.",
+  },
+  {
+    q: "Is this only for big churches?",
+    a: "No. The Foundation tier is built for small churches with simple setups, including a single vocalist and a small praise team.",
+  },
+  {
+    q: "Do you travel to our site?",
+    a: "We would be more than happy to, but it will be an additional cost and would be better discussed over a call.",
+  },
+  {
+    q: "Is the hardware secure?",
+    a: "Yes. The node only connects outbound to our control infrastructure. No inbound ports are opened on your firewall. The engineer can only access the audio system, not your church's other systems. Sessions are logged.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="How it works"
+    title="A few small devices. A real engineer. Your volunteer keeps the chair."
+    subhead="The short version is on the home page. This page is the long version, for the tech directors and pastors who want to know exactly what is inside the box, what happens during a session, and where the limits are."
+  />
+
+  <section id="hardware" class="section">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="The hardware node"
+        title="A few small devices that live near your console."
+        kicker="It plugs into your audio system and connects to your network. From your side, it is the size of a paperback book. From our side, it is a window into your room and your console."
+      />
+
+      <div class="grid gap-8 md:grid-cols-2">
+        <ul class="space-y-3">
+          {kit.map((k) => (
+            <li class="border-l-2 border-[var(--color-accent)] pl-4">
+              <p class="font-display text-base font-medium text-[var(--color-ink)]">{k.item}</p>
+              <p class="mt-1 text-sm text-[var(--color-ink-mid)]">{k.why}</p>
+            </li>
+          ))}
+        </ul>
+        <div>
+          <p class="rounded-md border border-[var(--color-rule)] bg-[var(--color-surface-2)] p-5 text-sm text-[var(--color-ink)]">
+            <strong class="font-semibold">Price:</strong> $1,299 one time. You own it. Installation, system tune, mix templates, virtual soundcheck setup, and your first month of service are all included.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page max-w-3xl">
+      <SectionHeader
+        eyebrow="A typical Wednesday night"
+        title="How a rehearsal session actually works."
+      />
+      <div class="prose-rws">
+        <p>
+          Your volunteer arrives at 6:30 to power on the console and check the stage.
+          The band trickles in. Someone always plugs the wrong cable into the wrong
+          input the first time. The volunteer texts the worship leader, gets the
+          updated stage plot, and patches it correctly.
+        </p>
+        <p>
+          At 6:55 the remote engineer connects. The mini PC near the console boots up
+          its session, the camera comes online, and the measurement microphone goes
+          live. A small light on the node turns from amber to green. The engineer
+          speaks through a small speaker near front of house, or through the
+          volunteer's headset if they prefer. "Hey, good to see you. Walk me through
+          what changed since last week."
+        </p>
+        <p>
+          The band starts playing through the first song. The engineer watches the
+          meters, listens to the room, asks the volunteer to push the kick fader up,
+          and pulls some 250 Hz out of the keys. The volunteer learns why. The mix
+          starts to sit.
+        </p>
+        <p>
+          By 8:30 the room sounds intentional. The drummer is no longer fighting the
+          electric guitar. The vocals sit on top without harshness. The worship leader
+          can hear themselves in their in ears for the first time in a month. The
+          engineer saves the scene. The volunteer marks it on Sunday's run sheet.
+        </p>
+        <p>
+          Sunday morning, the volunteer arrives. They load the scene. They run the
+          service. They get the high five from the worship leader on the way out.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="The honest version"
+        title="What we can and cannot do remotely."
+        kicker="No magic. Just clear lines about where the service starts and stops."
+      />
+      <div class="grid gap-8 md:grid-cols-2">
+        <div class="rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-6">
+          <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)]">
+            We can
+          </p>
+          <ul class="mt-4 space-y-3">
+            {canDo.map((item) => (
+              <li class="flex gap-2 text-[15px] text-[var(--color-ink-mid)]">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--color-accent)]">
+                  <path d="M4 9.5l3.2 3.2L14 6" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-6">
+          <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-ink-muted)]">
+            We cannot
+          </p>
+          <ul class="mt-4 space-y-3">
+            {cannotDo.map((item) => (
+              <li class="flex gap-2 text-[15px] text-[var(--color-ink-mid)]">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--color-ink-muted)]">
+                  <path d="M4 9h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="Compatibility"
+        title="Works with most modern digital consoles."
+      />
+      <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+        {consoles.map((c) => (
+          <li class="rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-4 text-[15px] text-[var(--color-ink)]">
+            {c}
+          </li>
+        ))}
+      </ul>
+      <p class="prose-rws mt-6 max-w-2xl">
+        Older or fully analog consoles can usually still benefit from rehearsal
+        coaching, but live remote control is not possible. Ask us during the discovery
+        call.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page max-w-3xl">
+      <SectionHeader eyebrow="Internet and connectivity" title="Your existing network is usually fine." />
+      <p class="prose-rws">
+        Most churches use their existing network. The node only needs a stable wired
+        connection to your router and outbound internet access. For portable churches
+        or congregations whose audio network is fully isolated from the internet, our
+        Track C Roam+ bundle includes a managed cellular router so you do not have to
+        think about IT.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page max-w-3xl">
+      <SectionHeader eyebrow="Privacy and security" title="What we can access, and what we cannot." />
+      <p class="prose-rws">
+        The node only connects outbound to our control infrastructure. No inbound
+        ports are opened on your firewall. The engineer can only access the audio
+        system, not your church's other systems. All sessions are logged with start
+        time, end time, engineer name, and the changes that were made. If your IT
+        person wants a copy of the architecture, we are happy to send one.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page max-w-3xl">
+      <SectionHeader eyebrow="FAQ" title="Common questions." />
+      <FaqAccordion items={faqs} />
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Want to see this in your own room?"
+    body="Book a discovery call. We will look at your console, your room, and your volunteer situation, and tell you honestly whether this fits."
+  />
+</BaseLayout>

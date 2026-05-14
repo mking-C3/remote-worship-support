@@ -1,0 +1,23 @@
+---
+interface Props {
+  quote: string;
+  attribution?: string;
+}
+const { quote, attribution } = Astro.props;
+---
+
+<figure class="container-prose">
+  <blockquote>
+    <p class="font-display text-2xl font-medium italic leading-snug text-[var(--color-ink)] sm:text-[1.7rem]">
+      {quote}
+    </p>
+  </blockquote>
+  {attribution && (
+    <figcaption class="mt-5 flex items-center gap-3">
+      <span aria-hidden="true" class="h-px w-8 bg-[var(--color-accent)]"></span>
+      <span class="text-sm font-medium uppercase tracking-widest text-[var(--color-accent)]">
+        {attribution}
+      </span>
+    </figcaption>
+  )}
+</figure>

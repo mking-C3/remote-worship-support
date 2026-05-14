@@ -1,0 +1,55 @@
+---
+interface Props {
+  title: string;
+  body?: string;
+  buttonLabel?: string;
+  buttonHref?: string;
+  tone?: "ink" | "surface";
+}
+
+const {
+  title,
+  body,
+  buttonLabel = "Book a discovery call",
+  buttonHref = "/discovery-call",
+  tone = "ink",
+} = Astro.props;
+const dark = tone === "ink";
+---
+
+<section
+  class:list={[
+    "section",
+    dark ? "bg-[var(--color-deep)] text-[var(--color-deep-fg)]" : "section-alt",
+  ]}
+>
+  <div class="container-page">
+    <div class="grid items-center gap-8 md:grid-cols-[2fr_1fr]">
+      <div>
+        <h2
+          class:list={[
+            "font-display text-2xl font-semibold sm:text-3xl",
+            dark ? "text-[var(--color-deep-fg)]" : "text-[var(--color-ink)]",
+          ]}
+        >
+          {title}
+        </h2>
+        {body && (
+          <p
+            class:list={[
+              "mt-4 max-w-xl",
+              dark ? "text-[var(--color-deep-fg)]/70" : "text-[var(--color-ink-mid)]",
+            ]}
+          >
+            {body}
+          </p>
+        )}
+      </div>
+      <div class="md:justify-self-end">
+        <a href={buttonHref} class="btn btn-primary">
+          {buttonLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

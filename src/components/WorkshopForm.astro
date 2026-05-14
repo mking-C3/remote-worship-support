@@ -1,0 +1,167 @@
+---
+import { site } from "../data/site";
+const formAction = import.meta.env.PUBLIC_WORKSHOP_FORM_ACTION || "";
+---
+
+<form
+  name="workshop-request"
+  method="POST"
+  action={formAction || "/thanks-workshop"}
+  data-netlify="true"
+  data-netlify-honeypot="bot-field"
+  class="space-y-5"
+>
+  <input type="hidden" name="form-name" value="workshop-request" />
+  <input type="hidden" name="subject" value="New workshop request" />
+  <p class="hidden" aria-hidden="true">
+    <label>
+      Don't fill this out if you're human:
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for="ws-name" class="form-label">
+        Your name <span class="text-[var(--color-accent)]">*</span>
+      </label>
+      <input id="ws-name" name="name" type="text" required autocomplete="name" class="form-input" />
+    </div>
+    <div>
+      <label for="ws-church" class="form-label">
+        Church name <span class="text-[var(--color-accent)]">*</span>
+      </label>
+      <input id="ws-church" name="church" type="text" required autocomplete="organization" class="form-input" />
+    </div>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for="ws-role" class="form-label">Role at the church</label>
+      <select id="ws-role" name="role" class="form-input">
+        <option value="">Select a role</option>
+        <option>Pastor</option>
+        <option>Worship Pastor</option>
+        <option>Tech Director</option>
+        <option>Volunteer Sound Operator</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="ws-city" class="form-label">
+        Church city and state <span class="text-[var(--color-accent)]">*</span>
+      </label>
+      <input id="ws-city" name="city_state" type="text" required placeholder="e.g. Lawrence, KS" class="form-input" />
+    </div>
+  </div>
+
+  <fieldset>
+    <legend class="form-label">Preferred equipment option</legend>
+    <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-5">
+      {[
+        { val: "Option A: use our console", label: "Option A: use our console" },
+        { val: "Option B: you bring a console", label: "Option B: you bring a console" },
+        { val: "Not sure yet", label: "Not sure yet" },
+      ].map((opt) => (
+        <label class="flex items-center gap-2 text-sm text-[var(--color-ink)]">
+          <input type="radio" name="equipment_option" value={opt.val} class="h-4 w-4 accent-[var(--color-accent)]" />
+          {opt.label}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div>
+    <label for="ws-attendees" class="form-label">Approximate number of attendees</label>
+    <select id="ws-attendees" name="attendees" class="form-input">
+      <option value="">Select a range</option>
+      <option>1 to 5</option>
+      <option>6 to 10</option>
+      <option>11 to 15</option>
+      <option>16 to 20</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="ws-dates" class="form-label">Three preferred Saturday dates</label>
+    <textarea
+      id="ws-dates"
+      name="preferred_dates"
+      rows="3"
+      class="form-input"
+      placeholder="e.g. April 5, April 19, May 3"
+    ></textarea>
+  </div>
+
+  <div>
+    <label for="ws-goal" class="form-label">
+      What is the single biggest thing you want your team to walk away knowing? <span class="text-[var(--color-accent)]">*</span>
+    </label>
+    <textarea
+      id="ws-goal"
+      name="goal"
+      required
+      rows="4"
+      class="form-input"
+      placeholder="One specific outcome. Be honest."
+    ></textarea>
+  </div>
+
+  <div>
+    <label for="ws-console" class="form-label">Console make and model (optional)</label>
+    <input id="ws-console" name="console" type="text" placeholder="e.g. Behringer X32, A&H SQ-5" class="form-input" />
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for="ws-email" class="form-label">
+        Email <span class="text-[var(--color-accent)]">*</span>
+      </label>
+      <input id="ws-email" name="email" type="email" required autocomplete="email" class="form-input" />
+    </div>
+    <div>
+      <label for="ws-phone" class="form-label">Phone (optional)</label>
+      <input id="ws-phone" name="phone" type="tel" autocomplete="tel" class="form-input tabular" />
+    </div>
+  </div>
+
+  <div class="pt-2">
+    <button type="submit" class="btn btn-primary">
+      Request a workshop date
+    </button>
+    <p class="mt-3 text-xs text-[var(--color-ink-muted)]">
+      We reply within one business day. Or call us at
+      <a href={`tel:${site.phoneE164}`} class="text-[var(--color-accent)]">{site.phone}</a>.
+    </p>
+  </div>
+</form>
+
+<style>
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    margin-bottom: 0.4rem;
+  }
+  .form-input {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--color-rule);
+    background: var(--color-card);
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+  textarea.form-input {
+    line-height: 1.5;
+    resize: vertical;
+  }
+</style>

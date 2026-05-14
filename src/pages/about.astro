@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { site } from "../data/site";
+
+const title = "About";
+const description =
+  "Matt has spent 25 plus years in live sound, most of those in churches. Remote Worship Support is the scaled version of that help.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="About"
+    title="Built by a sound guy, for the people running sound on Sunday."
+  />
+
+  <section class="section">
+    <div class="container-page">
+      <div class="grid items-start gap-12 md:grid-cols-[1fr_2fr]">
+        <div>
+          <img
+            src="/matt.png"
+            alt="Matt, founder of Remote Worship Support"
+            width="400"
+            height="400"
+            loading="eager"
+            decoding="async"
+            class="aspect-square w-full max-w-xs rounded-md object-cover"
+          />
+          <p class="mt-3 text-sm text-[var(--color-ink-muted)]">
+            Matt, founder.
+          </p>
+        </div>
+
+        <div class="prose-rws max-w-2xl">
+          <h2>Who I am</h2>
+          <p>
+            I'm Matt. I have been mixing live sound for 25 plus years. Bars, theaters,
+            corporate gigs, big rooms, small rooms. But the rooms I care about most are
+            the ones I have spent most of my career in: churches. Sanctuaries with a
+            console in the back, a couple of stage monitors, a worship leader who
+            knows the songs by heart, and a volunteer at front of house doing their
+            best every single Sunday.
+          </p>
+
+          <h2>Why churches</h2>
+          <p>
+            Church sound is hard in a specific way that nobody outside of it really
+            understands. The room is usually wrong. The budget is usually tight. The
+            band is usually different week to week. The volunteer running the board
+            usually wants to do well but has never sat next to someone who could
+            actually show them how. The Sunday service is also not a show. It is a
+            service. The job of audio is not to impress, it is to get out of the way
+            so the room can do what it came to do. I have spent a lot of years
+            learning what that means.
+          </p>
+
+          <h2>Why remote</h2>
+          <p>
+            The math on a full time church audio engineer does not work for most
+            congregations. The hourly rate for an in person engineer to come tune your
+            room and coach your volunteer once a week is way out of reach for almost
+            every small to mid sized church. So volunteers do their best, and only get
+            to practice on Sunday morning when the whole congregation is watching.
+            Remote coaching changes that. We can show up on a Wednesday night, work
+            the board with your volunteer, save a scene, and disappear by 9pm. No
+            travel, no hotel, no contractor on call.
+          </p>
+
+          <h2>Why this is not consulting</h2>
+          <p>
+            One time consultants leave you a PDF with EQ curves and a vendor pitch and
+            then disappear. The PDF gets buried in a Dropbox folder. The next time a
+            new volunteer steps in, none of that knowledge is there. This service is
+            ongoing. Weekly or biweekly. Hands on the console. The knowledge stays in
+            the room because it is built into your volunteer, your scenes, and your
+            workflow.
+          </p>
+
+          <h2>What you can expect from working together</h2>
+          <p>
+            Plain language. I will not talk down to your volunteer, and I will not
+            blow smoke at your pastor. If something is not going to help, I will tell
+            you. If your problem is a stage that is too small for the band, I will
+            tell you that too, even if it means we should not work together. Most of
+            the time though, the problems are fixable with patience, a little
+            structure, and someone in the volunteer's ear who has done this before.
+          </p>
+
+          <p class="mt-8">
+            If your volunteers would benefit from a Saturday of focused training, we
+            also offer <a href="/workshop">The Foundations Workshop</a> on site at your
+            church.
+          </p>
+
+          <p class="mt-6">
+            If any of this sounds like the kind of help you have been looking for,
+            let's talk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Real conversation, not a sales pitch."
+    body={`30 minutes on the phone. Bring your console model and any current frustrations. Or just email ${site.email}.`}
+  />
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  ratio?: "1-1" | "wider-left" | "wider-right";
+  align?: "start" | "center";
+  gap?: "default" | "wide";
+}
+const { ratio = "1-1", align = "start", gap = "default" } = Astro.props;
+
+const ratioStyle =
+  ratio === "wider-left"
+    ? "1.2fr 1fr"
+    : ratio === "wider-right"
+      ? "1fr 1.2fr"
+      : "1fr 1fr";
+---
+<div
+  class:list={[
+    "grid gap-8",
+    gap === "wide" ? "md:gap-16" : "md:gap-12",
+    align === "center" ? "items-center" : "items-start",
+    "md:grid-cols-2",
+  ]}
+  style={`--two-col-ratio: ${ratioStyle};`}
+>
+  <div><slot name="left" /></div>
+  <div><slot name="right" /></div>
+</div>
+
+<style>
+  @media (min-width: 768px) {
+    div[style*="--two-col-ratio"] {
+      grid-template-columns: var(--two-col-ratio);
+    }
+  }
+</style>

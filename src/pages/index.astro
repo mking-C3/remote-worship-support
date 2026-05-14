@@ -1,0 +1,283 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import QuoteBlock from "../components/QuoteBlock.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { site } from "../data/site";
+
+const description =
+  "Remote audio and media support for churches. We connect to your audio system during rehearsal, coach your volunteer through the mix, and leave the console set for Sunday. Built by an engineer with 25 years in live sound.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: site.name,
+    url: site.url,
+    email: site.email,
+    telephone: site.phoneE164,
+    areaServed: site.areaServed,
+    description,
+    image: new URL("/og-default.png", site.url).toString(),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Remote audio engineering and volunteer coaching for churches",
+    provider: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+    },
+    areaServed: site.areaServed,
+    description,
+    offers: {
+      "@type": "Offer",
+      price: "249",
+      priceCurrency: "USD",
+      url: new URL("/pricing", site.url).toString(),
+      description: "Monthly subscription starting at $249/mo",
+    },
+  },
+];
+
+const steps = [
+  {
+    n: "1",
+    title: "A few small devices install near your console.",
+    body: "It connects to your network and gives an expert remote access to your audio system. No new wiring runs across the room.",
+  },
+  {
+    n: "2",
+    title: "Your volunteer keeps running sound.",
+    body: "We listen in during rehearsal through a measurement microphone, and we can see the room through a small camera.",
+  },
+  {
+    n: "3",
+    title: "We coach in real time.",
+    body: "Gain structure, EQ, monitor mixes, scene management. We work the console alongside your volunteer, not over them.",
+  },
+  {
+    n: "4",
+    title: "We save a scene for Sunday.",
+    body: "Your volunteer loads it Sunday morning and runs the service confidently.",
+  },
+];
+
+const notList = [
+  "Not a one time consult that disappears after a PDF.",
+  "Not a replacement for your volunteer.",
+  "Not a multi year lock in. Subscriptions are 12 months. Pay as you go is no commitment.",
+  "Not a new console, a new network, or a tangle of cables.",
+];
+---
+
+<BaseLayout title={site.name} description={description} jsonLd={jsonLd}>
+  <Hero
+    variant="home"
+    brandTitle={site.name}
+    eyebrow="Remote audio and media support for churches"
+    title="Your volunteer at the board. An expert in their corner. Sound that gets better every Sunday."
+    subhead="We dial in during rehearsal, coach your volunteer through the mix, and leave a scene saved for Sunday morning. No new hires, no contractor on call, no Sundays figured out on the fly."
+  >
+    <Fragment slot="title">
+      <span class="block"><strong class="font-bold text-[var(--color-accent)] underline decoration-2 underline-offset-4 decoration-[var(--color-accent)]">Your</strong> volunteer at the board.</span>
+      <span class="block">An <strong class="font-bold text-[var(--color-accent)] underline decoration-2 underline-offset-4 decoration-[var(--color-accent)]">expert</strong> in their corner.</span>
+      <span class="block">Sound that gets <strong class="font-bold text-[var(--color-accent)] underline decoration-2 underline-offset-4 decoration-[var(--color-accent)]">better</strong> every Sunday.</span>
+    </Fragment>
+    <a href="/discovery-call" slot="ctas" class="btn btn-primary">
+      Book a discovery call
+    </a>
+    <a href="/how-it-works" slot="ctas" class="btn btn-secondary">
+      See how it works
+    </a>
+  </Hero>
+
+  <section class="section section-alt">
+    <div class="container-page">
+      <QuoteBlock
+        quote="Our sound could be better, and we know it. The mix sounds different every Sunday. The volunteer on the board is doing their best, but they only ever get to practice when the whole congregation is watching."
+        attribution="The pastor we keep meeting"
+      />
+      <div class="container-prose mt-10">
+        <p class="prose-rws">
+          If you have ever sat in a service and winced at feedback during the sermon, or
+          watched your worship leader strain because the in ears were wrong again, you
+          already know the problem. Most small and mid sized churches cannot justify a
+          full time audio engineer. Your volunteers deserve better than figuring it out on
+          Sunday morning.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="How it works"
+        title="Four steps. No surprise hardware on your stage."
+      />
+      <ol class="grid gap-6 md:grid-cols-2">
+        {steps.map((step) => (
+          <li class="flex gap-5 rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-6">
+            <span class="tabular flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent)] font-display text-base font-semibold text-[var(--color-accent)]">
+              {step.n}
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-medium text-[var(--color-ink)]">
+                {step.title}
+              </h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-[var(--color-ink-mid)]">
+                {step.body}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 text-sm text-[var(--color-ink-muted)]">
+        Want the long version? <a class="text-[var(--color-accent)]" href="/how-it-works">Read the full How it works page.</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="The three tracks"
+        title="Pick the support that matches your Sunday."
+        kicker="Three ways churches work with us. Pricing details on the pricing page."
+      />
+      <div class="grid gap-6 md:grid-cols-3">
+        <FeatureCard
+          tag="Track A"
+          title="Subscription"
+          body="Monthly coaching and emergency support, on a schedule your volunteer can rely on."
+          href="/pricing#subscription"
+          hrefLabel="See subscription tiers"
+        />
+        <FeatureCard
+          tag="Track B"
+          title="Pay as you go"
+          body="Buy credit blocks. Use them when you need us. No SLA, just availability."
+          href="/pricing#pay-as-you-go"
+          hrefLabel="See credit blocks"
+        />
+        <FeatureCard
+          tag="Track C"
+          title="Roam+"
+          body="Fully managed mobile service for portable churches and multi site setups."
+          href="/pricing#roam"
+          hrefLabel="See Roam options"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <div class="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p class="eyebrow">Want training in a single day?</p>
+          <h2 class="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            The Foundations Workshop.
+          </h2>
+          <p class="prose-rws mt-4 max-w-xl">
+            A four hour, on site Saturday training for your whole volunteer sound team.
+            We come to your church, work with your people on your equipment, and leave
+            them with the foundations they need for Sunday morning.
+          </p>
+          <p class="mt-5">
+            <a class="text-sm font-medium text-[var(--color-accent)]" href="/workshop">
+              See workshop details <span aria-hidden="true">&rarr;</span>
+            </a>
+          </p>
+        </div>
+        <div class="md:justify-self-end">
+          <svg
+            viewBox="0 0 280 200"
+            class="w-full max-w-xs h-auto"
+            role="img"
+            aria-label="A simple icon showing a Saturday workshop schedule"
+          >
+            <rect x="1" y="1" width="278" height="198" rx="8" fill="var(--color-card)" stroke="var(--color-rule)" />
+            <text x="140" y="40" text-anchor="middle" font-size="11" fill="var(--color-accent)" font-family="system-ui" font-weight="600" letter-spacing="2">SATURDAY</text>
+            <line x1="40" y1="110" x2="240" y2="110" stroke="var(--color-rule)" />
+            {[
+              { x: 40, t: "9:00" },
+              { x: 105, t: "11:30" },
+              { x: 175, t: "12:30" },
+              { x: 240, t: "2:30" },
+            ].map((p) => (
+              <g>
+                <circle cx={p.x} cy={110} r="5" fill="var(--color-accent)" />
+                <text x={p.x} y={95} text-anchor="middle" font-size="10" fill="var(--color-ink)" font-family="system-ui" font-variant-numeric="tabular-nums">{p.t}</text>
+              </g>
+            ))}
+            <text x="140" y="160" text-anchor="middle" font-size="11" fill="var(--color-ink-mid)" font-family="system-ui">4 hours, on site, lunch included</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <SectionHeader eyebrow="What this is not" title="A few things to be clear about." />
+      <ul class="grid gap-3 md:grid-cols-2">
+        {notList.map((item) => (
+          <li class="flex items-start gap-3 rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-5">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--color-ink-muted)]">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="text-[15px] text-[var(--color-ink)]">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page">
+      <div class="grid items-start gap-10 md:grid-cols-[1fr_1.4fr]">
+        <div>
+          <img
+            src="/matt.png"
+            alt="Matt, founder of Remote Worship Support"
+            width="240"
+            height="240"
+            loading="lazy"
+            decoding="async"
+            class="aspect-square w-60 rounded-md object-cover"
+          />
+        </div>
+        <div>
+          <p class="eyebrow">Who is behind this</p>
+          <h2 class="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Built by someone who has run the boards you are running.
+          </h2>
+          <p class="prose-rws mt-4">
+            Matt has spent 25 plus years behind the console in live sound, with most of
+            those years inside churches like yours. He has mixed services for
+            congregations from 80 seats to 2,000. He has trained volunteers, tuned rooms,
+            debugged in ears five minutes before a service, and rebuilt scenes from
+            scratch when a console rebooted itself mid worship. Remote Worship Support is
+            the version of that help that scales beyond one engineer in one room.
+          </p>
+          <p class="mt-6">
+            <a class="text-sm font-medium text-[var(--color-accent)]" href="/about">
+              Read more about Matt and why this exists <span aria-hidden="true">&rarr;</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Curious if this fits your church?"
+    body="Book a 30 minute discovery call. No pitch deck, no pressure. Just a conversation about what your Sunday morning sounds like and whether we can help."
+    buttonLabel="Book a discovery call"
+  />
+</BaseLayout>

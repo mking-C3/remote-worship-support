@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const title = "Thanks";
+const description = "Your workshop request is in.";
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="section">
+    <div class="container-prose text-center">
+      <p class="eyebrow">Workshop request received</p>
+      <h1 class="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">
+        Thanks. We will be in touch within one business day.
+      </h1>
+      <p class="prose-rws mt-5">
+        We will reply with available Saturdays, confirmation on your equipment option,
+        and a travel estimate if it applies. We will also send a one page prep sheet
+        about a week before your workshop date.
+      </p>
+      <p class="prose-rws mt-3">
+        If your situation is time sensitive, call us directly at
+        <a class="text-[var(--color-accent)] tabular" href={`tel:${site.phoneE164}`}>{site.phone}</a>
+        or email
+        <a class="text-[var(--color-accent)]" href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <p class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="/workshop" class="btn btn-secondary">Back to workshop</a>
+        <a href="/" class="btn btn-secondary">Home</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

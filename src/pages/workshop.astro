@@ -1,0 +1,360 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import PricingCard from "../components/PricingCard.astro";
+import FaqAccordion from "../components/FaqAccordion.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import WorkshopForm from "../components/WorkshopForm.astro";
+import { site } from "../data/site";
+import {
+  workshopOptions,
+  attendeeRules,
+  travel,
+  leadTime,
+  subscriptionBundle,
+  repeatDiscount,
+  schedule,
+  morningTopics,
+  afternoonTopics,
+  included,
+} from "../data/workshop";
+
+const title = "The Foundations Workshop";
+const description =
+  "A four hour Saturday workshop for church volunteer sound teams. On site at your church, hands on with your equipment, lunch included.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Audio training workshop",
+  name: "The Foundations Workshop",
+  description,
+  provider: {
+    "@type": "Organization",
+    name: site.name,
+    url: site.url,
+  },
+  areaServed: site.areaServed,
+  offers: workshopOptions.map((opt) => ({
+    "@type": "Offer",
+    name: opt.shortName,
+    price: String(opt.priceNumeric),
+    priceCurrency: "USD",
+    description: opt.description,
+  })),
+};
+
+const notList = [
+  "Not a conference. One church, your team, your room.",
+  "Not a sales pitch. We are there to teach, not to upsell.",
+  "Not a 90 minute lunch and learn. Four hours, hands on, real work.",
+  "Not optional homework. Everyone leaves with something they can use Sunday.",
+];
+
+const faqs = [
+  {
+    q: "How many people should we bring?",
+    a: "Three to twelve works best. We cap at twenty. Beyond that, the hands on value drops.",
+  },
+  {
+    q: "What if our console is older or analog?",
+    a: "Pick Option B. We bring a comparable digital mixer and teach the concepts that translate.",
+  },
+  {
+    q: "Do we need to prep anything?",
+    a: "A working sound system, power, internet, and a list of the specific frustrations you want us to address. We will send a one page prep sheet a week before.",
+  },
+  {
+    q: "Can we record the session for our archive?",
+    a: "Yes. We will help you set up a clean audio and video record so future volunteers can review it.",
+  },
+  {
+    q: "Do you travel internationally?",
+    a: "No, not yet. United States only at this stage.",
+  },
+  {
+    q: "What if we want to do this again next year?",
+    a: `Many churches do. Repeat workshops are billed at a ${repeatDiscount.label}.`,
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Hero
+    variant="home"
+    eyebrow="On site Saturday workshop"
+    title="Train your volunteer sound team in a single Saturday."
+    subhead="Four hours of hands on audio training delivered at your church, for your team, on the equipment they actually run Sunday morning. Lunch is on us."
+  >
+    <a href="#request" slot="ctas" class="btn btn-primary">
+      Request a workshop date
+    </a>
+    <a href="#curriculum" slot="ctas" class="btn btn-secondary">
+      See what's covered
+    </a>
+
+    <svg
+      slot="visual"
+      viewBox="0 0 480 320"
+      class="w-full h-auto"
+      role="img"
+      aria-label="A schedule showing the workshop day from 9am doors through 2:30pm wrap"
+    >
+      <rect x="1" y="1" width="478" height="318" rx="8" fill="var(--color-surface-2)" stroke="var(--color-rule)" />
+      <text x="240" y="40" text-anchor="middle" font-size="13" fill="var(--color-accent)" font-family="system-ui" font-weight="600" letter-spacing="2">A SATURDAY</text>
+
+      <line x1="60" y1="180" x2="420" y2="180" stroke="var(--color-rule)" stroke-width="1" />
+      {[
+        { x: 60, time: "9:00", label: "Doors" },
+        { x: 165, time: "9:30", label: "Foundations" },
+        { x: 270, time: "11:30", label: "Lunch" },
+        { x: 350, time: "12:30", label: "Practice" },
+        { x: 420, time: "2:30", label: "Wrap" },
+      ].map((p) => (
+        <g>
+          <circle cx={p.x} cy={180} r="6" fill="var(--color-accent)" />
+          <text x={p.x} y="160" text-anchor="middle" font-size="12" fill="var(--color-ink)" font-family="system-ui" font-weight="600" font-variant-numeric="tabular-nums">{p.time}</text>
+          <text x={p.x} y="208" text-anchor="middle" font-size="11" fill="var(--color-ink-mid)" font-family="system-ui">{p.label}</text>
+        </g>
+      ))}
+
+      <rect x="60" y="240" width="360" height="50" rx="4" fill="var(--color-card)" stroke="var(--color-rule)" />
+      <text x="240" y="262" text-anchor="middle" font-size="11" fill="var(--color-ink)" font-family="system-ui" font-weight="600">4 hours of instruction · lunch on us · printed handouts</text>
+      <text x="240" y="278" text-anchor="middle" font-size="10" fill="var(--color-ink-mid)" font-family="system-ui">Up to 12 attendees included</text>
+    </svg>
+  </Hero>
+
+  <section class="section">
+    <div class="container-prose">
+      <p class="eyebrow">Why a workshop</p>
+      <h2 class="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+        Most volunteers learn on Sunday morning. A workshop changes that.
+      </h2>
+      <p class="prose-rws mt-4">
+        Most volunteer sound operators learn on Sunday morning, in front of the whole
+        congregation, with no second take. A Saturday workshop changes that. We come
+        to you, we work with the actual people who run your sound, and we cover the
+        foundations they need to mix with confidence. By Sunday they have the same
+        console, the same room, and the same band, but they understand what they are
+        doing differently.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="The day"
+        title="What a Saturday looks like."
+      />
+      <ol class="space-y-3">
+        {schedule.map((s) => (
+          <li class="grid items-start gap-3 sm:grid-cols-[160px_1fr] sm:gap-6 rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-4">
+            <div>
+              <p class="tabular font-display text-base font-semibold text-[var(--color-ink)]">{s.time}</p>
+              <p class="text-xs uppercase tracking-widest text-[var(--color-ink-muted)]">{s.label}</p>
+            </div>
+            <p class="text-[15px] text-[var(--color-ink-mid)]">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="curriculum" class="section">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="What we cover"
+        title="Foundations in the morning. Practice in the afternoon."
+      />
+      <div class="grid gap-8 md:grid-cols-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
+            Morning, the foundations
+          </p>
+          <ul class="mt-4 space-y-3">
+            {morningTopics.map((t) => (
+              <li class="rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-4">
+                <p class="font-display text-base font-medium text-[var(--color-ink)]">{t.title}</p>
+                <p class="mt-1 text-sm text-[var(--color-ink-mid)]">{t.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
+            Afternoon, Sunday morning in practice
+          </p>
+          <ul class="mt-4 space-y-3">
+            {afternoonTopics.map((t) => (
+              <li class="rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-4">
+                <p class="font-display text-base font-medium text-[var(--color-ink)]">{t.title}</p>
+                <p class="mt-1 text-sm text-[var(--color-ink-mid)]">{t.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="Two equipment options"
+        title="Pick the setup that fits your team. We work with both."
+      />
+      <div class="grid gap-6 md:grid-cols-2">
+        {workshopOptions.map((opt) => (
+          <article class="flex h-full flex-col rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-6">
+            <p class="eyebrow">{opt.name}</p>
+            <p class="prose-rws mt-3 text-[15px]">{opt.description}</p>
+            <ul class="mt-4 space-y-2 text-[15px] text-[var(--color-ink-mid)]">
+              {opt.bullets.map((b) => (
+                <li class="flex gap-2">
+                  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--color-accent)]">
+                    <path d="M4 9.5l3.2 3.2L14 6" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-auto pt-6 tabular font-display text-2xl font-semibold text-[var(--color-ink)]">
+              {opt.price}
+              <span class="ml-1 text-sm font-normal text-[var(--color-ink-muted)]"> flat rate</span>
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page max-w-3xl">
+      <SectionHeader
+        eyebrow="What's included"
+        title="In every workshop, regardless of option."
+      />
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {included.map((item) => (
+          <li class="flex items-start gap-3 rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-4">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--color-accent)]">
+              <path d="M4 9.5l3.2 3.2L14 6" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-[15px] text-[var(--color-ink)]">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing" class="section section-alt">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="Pricing"
+        title="One flat rate. Up to twelve attendees included."
+      />
+      <div class="grid gap-6 md:grid-cols-2 max-w-3xl">
+        {workshopOptions.map((opt) => (
+          <PricingCard
+            name={opt.shortName}
+            price={opt.price}
+            cadence=" flat rate"
+            bestFor={opt.description}
+            features={[
+              `Up to ${attendeeRules.included} attendees included`,
+              `Additional attendees ${attendeeRules.additionalAttendeePriceLabel}, capped at ${attendeeRules.max} maximum`,
+              ...opt.bullets,
+            ]}
+            ctaLabel="Request a date"
+            ctaHref="#request"
+          />
+        ))}
+      </div>
+
+      <div class="mt-8 max-w-3xl rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-5 text-sm text-[var(--color-ink-mid)]">
+        <p class="font-display text-base font-medium text-[var(--color-ink)]">
+          Travel, lead time, and bundle credit
+        </p>
+        <ul class="mt-3 space-y-2">
+          <li>
+            <span class="font-medium text-[var(--color-ink)]">Travel:</span>
+            Within {travel.includedRadiusMiles} miles of {travel.homeBase} is included.
+            Beyond that, {travel.perMileRateLabel}.
+            For trips of roughly {travel.overnightThresholdMiles} miles or more, or four hours of drive each way, add {travel.overnightFeeLabel} or the church provides lodging.
+          </li>
+          <li>
+            <span class="font-medium text-[var(--color-ink)]">Lead time:</span>
+            {leadTime.note}
+          </li>
+          <li>
+            <span class="font-medium text-[var(--color-ink)]">Subscription bundle:</span>
+            {subscriptionBundle.note}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <SectionHeader eyebrow="What this is and isn't" title="A few things to be clear about." />
+      <ul class="grid gap-3 md:grid-cols-2">
+        {notList.map((item) => (
+          <li class="flex items-start gap-3 rounded-md border border-[var(--color-rule)] bg-[var(--color-card)] p-5">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--color-ink-muted)]">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="text-[15px] text-[var(--color-ink)]">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-page max-w-3xl">
+      <SectionHeader eyebrow="FAQ" title="Common questions about the workshop." />
+      <FaqAccordion items={faqs} />
+    </div>
+  </section>
+
+  <section id="request" class="section">
+    <div class="container-page max-w-3xl">
+      <SectionHeader
+        eyebrow="Request a date"
+        title="Tell us a little about your team and your room."
+        kicker="We will reply within one business day with available Saturdays and confirmation on equipment option, travel, and final price."
+      />
+      <WorkshopForm />
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Prefer to talk it through first?"
+    body={`Book a 15 minute call. Or call us at ${site.phone}.`}
+    buttonLabel="Book a discovery call"
+    buttonHref="/discovery-call"
+  />
+
+  <!--
+    Netlify Forms detection requires a static form in the built HTML.
+    This hidden form mirrors the WorkshopForm above so Netlify can register it.
+    Do not remove.
+  -->
+  <form name="workshop-request" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="text" name="church" />
+    <select name="role"></select>
+    <input type="text" name="city_state" />
+    <input type="radio" name="equipment_option" />
+    <select name="attendees"></select>
+    <textarea name="preferred_dates"></textarea>
+    <textarea name="goal"></textarea>
+    <input type="text" name="console" />
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <input type="text" name="bot-field" />
+  </form>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import { nav, site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="rule mt-8 bg-[var(--color-surface)]">
+  <div class="container-page py-12">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <p class="font-display text-base font-semibold text-[var(--color-ink)]">
+          {site.name}
+        </p>
+        <p class="prose-rws mt-3 text-sm">
+          Remote audio and media support for churches. Coaching your volunteer, stabilizing your sound, scene saved for Sunday.
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-ink-muted)]">
+          Site
+        </p>
+        <ul class="mt-3 space-y-2 text-sm">
+          {nav.map((item) => (
+            <li>
+              <a class="text-[var(--color-ink-mid)] hover:text-[var(--color-accent)] no-underline" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="text-[var(--color-ink-mid)] hover:text-[var(--color-accent)] no-underline" href="/discovery-call">
+              Discovery call
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-ink-muted)]">
+          Contact
+        </p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>
+            <a class="text-[var(--color-ink-mid)] hover:text-[var(--color-accent)] no-underline" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <a class="text-[var(--color-ink-mid)] hover:text-[var(--color-accent)] no-underline tabular" href={`tel:${site.phoneE164}`}>
+              {site.phone}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule mt-10 flex flex-col gap-2 pt-6 text-xs text-[var(--color-ink-muted)] md:flex-row md:items-center md:justify-between">
+      <p>&copy; {year} {site.name}. All rights reserved.</p>
+      <p>Built for the people running sound on Sunday.</p>
+    </div>
+  </div>
+</footer>

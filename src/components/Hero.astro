@@ -1,0 +1,109 @@
+---
+interface Props {
+  variant?: "home" | "page";
+  brandTitle?: string;
+  eyebrow?: string;
+  title: string;
+  subhead?: string;
+}
+
+const { variant = "page", brandTitle, eyebrow, title, subhead } = Astro.props;
+const isHome = variant === "home";
+---
+
+<section
+  class:list={[
+    "relative overflow-hidden",
+    isHome ? "pt-12 pb-14 md:pt-16 md:pb-20" : "pt-14 pb-10 md:pt-20 md:pb-14",
+  ]}
+>
+  <div class="container-page">
+    {brandTitle && (
+      <div class="mb-8 md:mb-12 text-center">
+        <h1
+          class="font-display font-bold tracking-tight text-[var(--color-ink)] leading-[0.92]"
+          style="font-size: clamp(2.75rem, 11vw, 7rem);"
+        >
+          {brandTitle}
+        </h1>
+        <div class="mt-4 h-px w-full bg-[var(--color-rule)]"></div>
+      </div>
+    )}
+
+    <div class:list={["grid items-center gap-10", isHome ? "md:grid-cols-[1.15fr_1fr]" : ""]}>
+      <div class="max-w-2xl">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {brandTitle ? (
+          <p
+            class:list={[
+              "mt-4 font-display font-medium tracking-tight text-[var(--color-ink)]",
+              isHome
+                ? "text-2xl sm:text-3xl md:text-[2.1rem] leading-[1.2]"
+                : "text-xl md:text-2xl",
+            ]}
+          >
+            <slot name="title">{title}</slot>
+          </p>
+        ) : (
+          <h1
+            class:list={[
+              "mt-4 font-display font-semibold text-balance tracking-tight",
+              isHome
+                ? "text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.05]"
+                : "text-3xl md:text-4xl",
+            ]}
+          >
+            <slot name="title">{title}</slot>
+          </h1>
+        )}
+        {subhead && (
+          <p class="prose-rws mt-5 max-w-xl text-lg">
+            {subhead}
+          </p>
+        )}
+        {Astro.slots.has("ctas") && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            <slot name="ctas" />
+          </div>
+        )}
+      </div>
+
+      {isHome && (
+        <div class="hidden md:block">
+          <slot name="visual">
+            <svg
+              viewBox="0 0 480 320"
+              class="w-full h-auto"
+              role="img"
+              aria-label="Illustration of a mixing console with a waveform"
+            >
+              <rect width="480" height="320" fill="var(--color-surface-2)" rx="8" />
+              <rect x="40" y="220" width="400" height="70" rx="4" fill="var(--color-deep)" />
+              {Array.from({ length: 8 }).map((_, i) => (
+                <g>
+                  <rect x={60 + i * 45} y={230} width={30} height={50} rx={2} fill="#2a3142" />
+                  <rect x={73 + i * 45} y={240 - (i % 3) * 8} width={4} height={30} rx={2} fill="var(--color-accent)" />
+                  <circle cx={75 + i * 45} cy={235} r={3} fill="var(--color-rule)" />
+                </g>
+              ))}
+              <path
+                d="M40 140 Q 80 80, 120 140 T 200 140 T 280 140 T 360 140 T 440 140"
+                stroke="var(--color-accent)"
+                stroke-width="2"
+                fill="none"
+              />
+              <path
+                d="M40 160 Q 80 200, 120 160 T 200 160 T 280 160 T 360 160 T 440 160"
+                stroke="var(--color-ink-muted)"
+                stroke-width="1.5"
+                fill="none"
+                opacity="0.6"
+              />
+              <line x1="40" y1="150" x2="440" y2="150" stroke="var(--color-rule)" stroke-width="1" />
+            </svg>
+          </slot>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

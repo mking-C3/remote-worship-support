@@ -1,0 +1,161 @@
+---
+import { site } from "../data/site";
+const formAction = import.meta.env.PUBLIC_FORM_ACTION || "";
+---
+
+<form
+  name="discovery-call"
+  method="POST"
+  action={formAction || "/thanks"}
+  data-netlify="true"
+  data-netlify-honeypot="bot-field"
+  class="space-y-5"
+>
+  {/* Netlify hidden form-name field */}
+  <input type="hidden" name="form-name" value="discovery-call" />
+  {/* Honeypot */}
+  <p class="hidden" aria-hidden="true">
+    <label>
+      Don't fill this out if you're human:
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for="name" class="form-label">
+        Your name <span class="text-[var(--color-accent)]">*</span>
+      </label>
+      <input id="name" name="name" type="text" required autocomplete="name" class="form-input" />
+    </div>
+
+    <div>
+      <label for="church" class="form-label">
+        Church name <span class="text-[var(--color-accent)]">*</span>
+      </label>
+      <input id="church" name="church" type="text" required autocomplete="organization" class="form-input" />
+    </div>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for="role" class="form-label">Role at the church</label>
+      <select id="role" name="role" class="form-input">
+        <option value="">Select a role</option>
+        <option>Pastor</option>
+        <option>Worship Pastor</option>
+        <option>Tech Director</option>
+        <option>Volunteer Sound Operator</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="attendance" class="form-label">Approximate weekly attendance</label>
+      <select id="attendance" name="attendance" class="form-input">
+        <option value="">Select a range</option>
+        <option>Under 100</option>
+        <option>100 to 250</option>
+        <option>250 to 500</option>
+        <option>500 to 1000</option>
+        <option>1000+</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="console" class="form-label">Console model (optional)</label>
+    <input id="console" name="console" type="text" placeholder="e.g. Behringer X32, A&H SQ-5" class="form-input" />
+  </div>
+
+  <fieldset>
+    <legend class="form-label">Worship style</legend>
+    <div class="mt-2 flex flex-wrap gap-4">
+      {["Contemporary", "Traditional", "Blended", "Other"].map((style) => (
+        <label class="flex items-center gap-2 text-sm text-[var(--color-ink)]">
+          <input type="radio" name="worship_style" value={style} class="h-4 w-4 accent-[var(--color-accent)]" />
+          {style}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div>
+    <label for="frustration" class="form-label">
+      What is your biggest audio frustration right now? <span class="text-[var(--color-accent)]">*</span>
+    </label>
+    <textarea
+      id="frustration"
+      name="frustration"
+      required
+      rows="4"
+      class="form-input"
+      placeholder="Feedback during sermons, monitor mix wars, mix sounds different every Sunday, etc."
+    ></textarea>
+  </div>
+
+  <div>
+    <label for="best_time" class="form-label">Best time to talk (optional)</label>
+    <textarea
+      id="best_time"
+      name="best_time"
+      rows="2"
+      class="form-input"
+      placeholder="Weekday afternoons, after rehearsal on Wednesdays, etc."
+    ></textarea>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for="email" class="form-label">
+        Email <span class="text-[var(--color-accent)]">*</span>
+      </label>
+      <input id="email" name="email" type="email" required autocomplete="email" class="form-input" />
+    </div>
+
+    <div>
+      <label for="phone" class="form-label">Phone (optional)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" class="form-input tabular" />
+    </div>
+  </div>
+
+  <div class="pt-2">
+    <button type="submit" class="btn btn-primary">
+      Send and book a call
+    </button>
+    <p class="mt-3 text-xs text-[var(--color-ink-muted)]">
+      We reply within one business day. Or call us directly at
+      <a href={`tel:${site.phoneE164}`} class="text-[var(--color-accent)]">{site.phone}</a>.
+    </p>
+  </div>
+</form>
+
+<style>
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    margin-bottom: 0.4rem;
+  }
+  .form-input {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--color-rule);
+    background: var(--color-card);
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+  textarea.form-input {
+    line-height: 1.5;
+    resize: vertical;
+  }
+</style>

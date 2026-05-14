@@ -1,0 +1,118 @@
+---
+import { nav, site } from "../data/site";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-rule)] bg-[color-mix(in_srgb,var(--color-surface)_92%,transparent)] backdrop-blur">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="container-page flex items-center justify-between gap-6 py-4">
+    <a href="/" class="group flex items-center gap-2.5" aria-label={`${site.name} home`}>
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden="true"
+        class="shrink-0"
+      >
+        <rect x="1" y="1" width="26" height="26" rx="4" fill="var(--color-deep)" />
+        <path
+          d="M5 14 Q 7 6, 9 14 T 13 14 T 17 14 T 21 14 T 25 14"
+          stroke="var(--color-accent)"
+          stroke-width="1.5"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="font-display text-[1.02rem] font-semibold tracking-tight text-[var(--color-ink)]">
+        Remote Worship Support
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-7">
+        {nav.map((item) => {
+          const active = pathname === item.href || pathname.startsWith(item.href + "/");
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                class:list={[
+                  "text-sm transition-colors no-underline",
+                  active
+                    ? "text-[var(--color-ink)] font-medium"
+                    : "text-[var(--color-ink-mid)] hover:text-[var(--color-ink)]",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/discovery-call" class="btn btn-primary text-sm hidden md:inline-flex">
+        Book a discovery call
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+      class="md:hidden inline-flex items-center justify-center rounded p-2 text-[var(--color-ink)] hover:bg-[var(--color-surface-2)]"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-t border-[var(--color-rule)] bg-[var(--color-surface)]"
+  >
+    <nav aria-label="Mobile" class="container-page py-4">
+      <ul class="flex flex-col gap-3">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="block py-2 text-base text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class="pt-2">
+          <a href="/discovery-call" class="btn btn-primary w-full">
+            Book a discovery call
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function setupMobileMenu() {
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    if (!toggle || !menu || toggle.dataset.bound === "1") return;
+    toggle.dataset.bound = "1";
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      toggle.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
+      menu.classList.toggle("hidden");
+    });
+  }
+
+  setupMobileMenu();
+  document.addEventListener("astro:page-load", setupMobileMenu);
+</script>

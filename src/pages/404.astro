@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Page not found";
+const description = "This page is off the mix bus.";
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="section">
+    <div class="container-prose text-center">
+      <p class="eyebrow tabular">404</p>
+      <h1 class="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+        This page is off the mix bus.
+      </h1>
+      <p class="prose-rws mt-5">
+        We could not find what you were looking for. The link might be old, or the
+        page might have moved. No big deal.
+      </p>
+      <p class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn btn-primary">Head back to home</a>
+        <a href="/how-it-works" class="btn btn-secondary">See how it works</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

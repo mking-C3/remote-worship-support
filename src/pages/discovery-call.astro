@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import DiscoveryForm from "../components/DiscoveryForm.astro";
+import { site } from "../data/site";
+
+const title = "Book a discovery call";
+const description =
+  "A 30 minute conversation about your church's audio. No pitch deck, no pressure. We will tell you honestly whether what we do fits what you need.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="Discovery call"
+    title="Let's talk about your Sunday morning."
+    subhead="A discovery call is a 30 minute conversation. No pitch deck, no pressure. We will ask about your current setup, what is working, what is not, and whether what we do fits what you need. If it does not, we will say so."
+  />
+
+  <section class="section">
+    <div class="container-page max-w-3xl">
+      <DiscoveryForm />
+
+      <div class="mt-12 rounded-md border border-[var(--color-rule)] bg-[var(--color-surface-2)] p-5">
+        <p class="text-sm text-[var(--color-ink-mid)]">
+          Prefer a quick call instead?
+          <a class="text-[var(--color-accent)] tabular" href={`tel:${site.phoneE164}`}>{site.phone}</a>.
+          Or email
+          <a class="text-[var(--color-accent)]" href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    Netlify Forms detection requires a static form in the built HTML.
+    This hidden form mirrors the fields above so the Netlify build agent
+    can register the form. Do not remove.
+  -->
+  <form name="discovery-call" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="text" name="church" />
+    <select name="role"></select>
+    <select name="attendance"></select>
+    <input type="text" name="console" />
+    <input type="radio" name="worship_style" />
+    <textarea name="frustration"></textarea>
+    <textarea name="best_time"></textarea>
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <input type="text" name="bot-field" />
+  </form>
+</BaseLayout>
